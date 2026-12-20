@@ -18,7 +18,7 @@ The direct dependency versions in `requirements-verified.txt` were checked with 
 | Figure 1 | `figures.py` with `vi_model.py` | `figures/fig1_value_of_intelligence.png` |
 | Figure 2 | `regime_map.py`, `figures.py` | `regime_map.npz`, `figures/fig2_regimes.png` |
 | Figure 3 and Table EC.2 | `robustness.py`, `figures.py`, `make_tables.py` | `robust_concentrated.json`, `figures/fig3_robustness.png`, `tables/tab_robust.tex` |
-| Figure 4 and Tables EC.3–EC.5, EC.7 | `application.py`, `figures.py`, `make_tables.py` | `app_out/`, `figures/fig4_application.png`, corresponding `tables/` |
+| Table 1, Figure 4, and Tables EC.3–EC.5, EC.7 | `application.py`, `figures.py`, `make_tables.py` | `app_out/`, `figures/fig4_application.png`, corresponding `tables/` |
 | Table EC.1 and EC.2 worked examples | `verify_theory.py`, `counterexamples.py`, `make_tables.py` | `verify_theory.json`, `counterexamples.json`, `tables/tab_verify.tex` |
 | Table EC.6 and parameter heterogeneity | `sensitivity.py`, `make_tables.py` | `app_out/app_sensitivity.csv`, `app_out/app_heterogeneous.csv`, `tables/tab_sensitivity.tex` |
 | Propositions 4 and 7, EC.3–EC.5 | `comparisons.py` | `finite_bounds.csv`, `comparisons.json`, `rolling_shares.csv` |
@@ -32,7 +32,7 @@ For wheat, the best portfolio without monitoring has expected cost 10.05418. A f
 
 The rolling check in EC.5 reselects the eight largest exporters and their shares for each year from 2010 through 2024 using exports in the preceding five years. Savings are model cost differences conditional on historical production anomalies. To reproduce just the additional comparisons, run `python code/comparisons.py data/psd_wheat_rice_production_exports.csv results`.
 
-The application estimates anomalies over market years 1999–2024. In the baseline analyses, exporter membership and shares use 2020–2024 averages and are held fixed when the production trends and covariances are refit in historical folds. The model uses assumed behavioral parameters, which are recorded in `app_out/app_summary.json`. The Gaussian reference summaries use Monte Carlo draws with NumPy's default multivariate-normal factorization. Exact draws can vary across NumPy builds even with the same seed. The baseline solves use a multistart local optimizer, and the regime map uses a refined symmetric grid plus checks at sampled asymmetric starts. The generated tables are LaTeX fragments for the paper's electronic companion.
+The application estimates anomalies over market years 1999–2024. In the baseline analyses, exporter membership and shares use 2020–2024 averages and are held fixed when the production trends and covariances are refit in historical folds. The model uses assumed behavioral parameters, which are recorded in `app_out/app_summary.json`. The Gaussian reference summaries use Monte Carlo draws with NumPy's default multivariate-normal factorization. Exact draws can vary across NumPy builds even with the same seed. The baseline solves use a multistart local optimizer, and the regime map uses a refined symmetric grid plus checks at sampled asymmetric starts. The generated tables are LaTeX fragments for the paper's electronic companion (Tables EC.1–EC.8); Table 1 in the main text summarizes the baseline portfolio outputs from `app_out/app_summary.json`.
 
 ## Data and license
 
