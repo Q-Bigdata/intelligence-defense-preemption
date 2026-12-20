@@ -136,7 +136,7 @@ def fig_robust(src, out):
     Dl = np.concatenate([np.linspace(0, 0.9, 46), 1 - np.geomspace(0.1, 1e-6, 60)])
     ax.plot(Dl, [vm.voi_single_limit(x, 3) for x in Dl], color=C2, lw=1.0, label=r"single-target, $K\to\infty$ (exact)")
     xs = np.linspace(0, 1, 101)
-    ax.plot(xs, 3 * xs / 2, color=C1, lw=1.0, ls="--", label=r"multi-front ceiling $n\Delta/(2\alpha)$")
+    ax.plot(xs, 3 * xs / 2, color=C1, lw=1.0, ls="--", label=r"multi-front ceiling $n\Delta/2$")
     ax.set_xlabel(r"variance reduction per target $\Delta$")
     ax.set_ylabel(r"$\alpha\cdot$VOI ($n=3$ targets)")
     ax.set_title("Single-target attacker")
@@ -151,7 +151,7 @@ def fig_app(src, out, rho_base=100.0):
     from matplotlib.ticker import FixedLocator, NullLocator, FixedFormatter
     fig, axs = plt.subplots(2, 2, figsize=(W, 4.9))
     ax = axs[0, 0]
-    offs = {"Ukraine": (5, -2), "Australia": (5, -6), "Russia": (5, -3), "Pakistan": (5, -2), "India": (-4, 6)}
+    offs = {"Ukraine": (5, 13), "Australia": (6, 0), "Russia": (5, -3), "Pakistan": (5, -2), "India": (-26, 2)}
     for tag, col, mk in [("wheat", C1, "o"), ("rice", C2, "s")]:
         t = pd.read_csv(src / "app_out" / f"app_{tag}_exporters.csv")
         bs = pd.read_csv(src / "app_out" / f"app_{tag}_bootstrap.csv")
@@ -212,7 +212,7 @@ def fig_app(src, out, rho_base=100.0):
     event = wheat.loc[2003]
     ax.annotate("2003 (Ukraine)", (event.pred_perfect, event.loss_H - event.loss_perfect), xytext=(-62, -4), textcoords="offset points", fontsize=6.8)
     ax.set_xlabel("closed-form expected saving\n(held-out fit)")
-    ax.set_ylabel("realised saving")
+    ax.set_ylabel("realized saving")
     ax.set_title("Held-out years: perfect monitoring")
     ax.legend(loc="lower right", fontsize=7)
     for a, s_ in zip(axs.ravel(), "abcd"):

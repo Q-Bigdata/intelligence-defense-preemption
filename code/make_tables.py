@@ -39,7 +39,7 @@ def verify_table(src):
             r"$\max\det\nabla^2G$ on a $401\times400$ grid (Proposition~\ref{M-prop:noncvx}: $<0$; rounding level)",
             r"$\max_\Delta\bar y^\dagger(\Delta)-1/\pi$ on a grid (Proposition~\ref{M-prop:alpha})",
             r"$\arg\max_\Delta\bar y^\dagger(\Delta)-2/\pi$ (grid step $5\times10^{-4}$)",
-            r"Full game ($n=4$, $k=3$, $m=2$, general $L$, $\Xi\neq0$, $P>0$), second-stage cost, $10^6$ draws: (simulation $-$ closed form)/s.e.",
+            r"Full game ($n=4$, $k=3$, $J=2$, general $L$, $\Xi\neq0$, $P>0$), second-stage cost, $10^6$ draws: (simulation $-$ closed form)/s.e.",
             r"\quad same, value of intelligence: (simulation $-$ closed form)/s.e.",
             r"Gradient of $C$ (Theorems~\ref{M-thm:design}(a), \ref{M-thm:preempt}(a)) vs.\ finite differences: max absolute error",
             r"Variance target of Corollary~\ref{M-cor:target} (high-threat limit), 3 cases: max absolute error",
@@ -91,17 +91,19 @@ def exporter_table(src):
 
 def sens_table(src):
     s = pd.read_csv(src / 'app_out' / 'app_sensitivity.csv')
-    pname = {'phi': r'$\varphi$', 'Lam': r'$\lambda$', 'tau': r'$\tau$', 'rho': r'$\rho$', 'alpha': r'$\alpha$', 'beta': r'$\beta$', 'gamma': r'$\gamma$'}
+    pname = {'phi': r'\varphi', 'Lam': r'\lambda', 'tau': r'\tau', 'rho': r'\rho', 'alpha': r'\alpha', 'beta': r'\beta', 'gamma': r'\gamma'}
 
     def lab(v):
         if '=' in v:
             p, val = v.split('=')
-            return f"{pname[p]} $={float(val):g}$"
-        return v
+            num = float(val)
+            sval = f"{int(num):,}".replace(',', '{,}') if num >= 1000 and num.is_integer() else f"{num:g}"
+            return f"${pname[p]}={sval}$"
+        return v.replace('Ledoit-Wolf', 'Ledoit--Wolf').replace('2022-2024', '2022--2024')
     lines = [r"\begin{table}[p]\centering\footnotesize",
              r"\caption{Sensitivity and robustness. Savings are percentages of the hardening-only cost with monitoring (H+I), preemption (H+P), and both (H+I+P); ``gain'' is the cost reduction of H+I+P relative to H+P in levels; $\bar\rho$ is the certified productivity of Proposition~\ref{M-prop:cert}; ``monitored'' lists exporters monitored under H+I.}\label{tab:sens}",
              r"\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.92}",
-             r"\begin{tabular}{llrrrrrrr>{\raggedright\arraybackslash}p{4.6cm}}\toprule",
+             r"\begin{tabular}{llrrrrrrr>{\raggedright\arraybackslash}p{4.5cm}}\toprule",
              r"Market & Variant & H+I & H+P & H+I+P & Gain & $\iota^{HIP}$ & $P^{HIP}$ & $\bar\rho$ & Monitored (H+I) \\ \midrule"]
     prev = None
     for _, x in s.iterrows():
@@ -173,7 +175,7 @@ def corr_table(src):
 def timing_table(src):
     t = json.load(open(src / 'extensions.json'))['timing']
     lines = [r"\begin{table}[h]\centering\small",
-             fr"\caption{{Timing of preemption ($n={t['n']}$, $\bar y_0={t['ybar0']:g}$, $\alpha={t['alpha']:g}$, $\beta={t['beta']:g}$, $\gamma={t['gamma']:.3f}$; $2\times10^5$ draws). Value of intelligence when preemption is chosen before learning (re-optimized for each $\Delta$) and after learning, for independent targets and for targets driven by one common factor. The last column is the conditional value at the no-intelligence preemption level, $n\Psi(\bar y_0-\beta P^*(0),\Delta)/\alpha$.}}\label{{tab:timing}}",
+             fr"\caption{{Timing of preemption ($n={t['n']}$, $\bar y_0={t['ybar0']:g}$, $\alpha={t['alpha']:g}$, $\beta={t['beta']:g}$, $\gamma={t['gamma']:.3f}$; $2\times10^5$ draws). Value of intelligence when preemption is chosen before learning (reoptimized for each $\Delta$) and after learning, for independent targets and for targets driven by one common factor. Ex ante and ex post values are both estimated on the same $2\times10^5$ draws. The last column is the conditional value at the no-intelligence preemption level, $n\Psi(\bar y_0-\beta P^*(0),\Delta)/\alpha$.}}\label{{tab:timing}}",
              r"\begin{tabular}{rlrrrr}\toprule",
              r"$\Delta$ & Structure & Ex ante & $P$ (ex ante) & Ex post (s.e.) & Conditional at $P^*(0)$ \\ \midrule"]
     for r in t['rows']:
